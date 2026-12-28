@@ -1,0 +1,10 @@
+/* Ends where it began: the cover's colour. */
+.contact .wrap { min-height: calc(100svh - var(--nav)); display: flex; flex-direction: column; justify-content: space-between; padding-top: clamp(84px, 12vh, 150px); }
+.contact-grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: center; gap: clamp(40px, 6vw, 110px); }
+.contact :is(h1, h2) { max-width: 6ch; font-size: clamp(3.6rem, 9.4vw, 10rem); line-height: .92; letter-spacing: -.045em; }
+.contact-sub { margin-top: 30px; max-width: 34ch; font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.4; }
+.contact-mail { margin-top: 26px; padding: 4px 0; border: 0; border-radius: 8px; background: none; font-size: clamp(1.3rem, 2.1vw, 2rem); font-weight: 520; letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.contact-time { margin-top: 10px; color: var(--soft); font-size: .95rem; }
+.foot { margin-top: 9vh; padding-block: 22px 30px; border-top: 1px solid var(--line); font-size: .92rem; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; } .contact-grid > div { width: 100%; } }
+.contact-app { margin-top: 22px; }

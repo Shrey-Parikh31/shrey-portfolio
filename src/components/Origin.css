@@ -1,0 +1,14 @@
+.origin { padding-block: clamp(96px, 15vh, 180px); }
+.captions { margin-top: clamp(36px, 6vh, 72px); }
+.captions li { display: grid; grid-template-columns: 2.4fr 4fr 5.6fr; gap: 4px clamp(20px, 3vw, 48px); padding-block: 24px; border-top: 1px solid var(--line); }
+.cap-when { grid-row: 1 / 3; color: var(--soft); font-size: .95rem; }
+.captions h3 { grid-column: 2; font-size: 1.25rem; font-weight: 560; }
+.cap-org { grid-column: 2; color: var(--soft); font-size: .95rem; }
+.captions li > p:last-child { grid-area: 1 / 3 / 3 / 4; max-width: 52ch; }
+.origin-more { display: inline; margin-left: 24px; }
+.kit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(24px, 5vw, 88px); margin-top: clamp(56px, 9vh, 110px); }
+.kit dt { font-size: 1.25rem; font-weight: 560; } .kit dd { margin-top: 8px; max-width: 50ch; color: var(--soft); }
+@media (max-width: 760px) {
+  .captions li { display: block; } .captions li > p:last-child { margin-top: 8px; }
+  .captions h3 { margin-top: 6px; } .kit { grid-template-columns: 1fr; }
+}

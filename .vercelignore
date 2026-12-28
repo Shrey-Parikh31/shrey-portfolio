@@ -1,0 +1,10 @@
+# claude-mem drops a Windows-path folder here; never upload it
+C:*
+src/C:*
+.claude
+.impeccable
+node_modules
+dist
+.env*
+.vercel
+art-archive

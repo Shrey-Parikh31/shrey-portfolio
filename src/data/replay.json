@@ -1,0 +1,74 @@
+[
+  {
+    "q": "How late can I enroll in a course?",
+    "label": "enrolling late",
+    "roles": {
+      "student": {
+        "outcome": "answer",
+        "passage": "Students may enroll in courses through the student portal during the open enrollment window. The window opens eight weeks before the semester begins and closes on the first Friday of classes.\n\nLate enrollment requires the instructor's written approval and incurs a fee of $75. Requests submitted after the second week of classes are not accepted under any circumstance.\n\nA student may carry a maximum of 18 credits per semester. Exceeding this requires approval from the academic advisor and a cumulative GPA of at least 3.0.",
+        "source": "enrollment.md",
+        "score": 0.7394
+      },
+      "staff": {
+        "outcome": "answer",
+        "passage": "Students may enroll in courses through the student portal during the open enrollment window. The window opens eight weeks before the semester begins and closes on the first Friday of classes.\n\nLate enrollment requires the instructor's written approval and incurs a fee of $75. Requests submitted after the second week of classes are not accepted under any circumstance.\n\nA student may carry a maximum of 18 credits per semester. Exceeding this requires approval from the academic advisor and a cumulative GPA of at least 3.0.",
+        "source": "enrollment.md",
+        "score": 0.7394
+      },
+      "admin": {
+        "outcome": "answer",
+        "passage": "Students may enroll in courses through the student portal during the open enrollment window. The window opens eight weeks before the semester begins and closes on the first Friday of classes.\n\nLate enrollment requires the instructor's written approval and incurs a fee of $75. Requests submitted after the second week of classes are not accepted under any circumstance.\n\nA student may carry a maximum of 18 credits per semester. Exceeding this requires approval from the academic advisor and a cumulative GPA of at least 3.0.",
+        "source": "enrollment.md",
+        "score": 0.7394
+      }
+    }
+  },
+  {
+    "q": "How long do I have to report a suspected compromise?",
+    "label": "reporting a compromise",
+    "roles": {
+      "student": {
+        "outcome": "restricted",
+        "passage": "Something matching your question exists, classified 'staff'. You are not cleared to read it, and this service will not describe it: not its contents, not its subject, not which office owns it. Ask that office directly if you believe you should have access.",
+        "source": null,
+        "score": null
+      },
+      "staff": {
+        "outcome": "answer",
+        "passage": "Staff must report suspected security incidents to the IT service desk within one hour of discovery. Do not attempt to remediate a suspected compromise independently.\n\nSeverity one incidents, defined as any event affecting student data or authentication systems, page the on-call engineer immediately at any hour.\n\nAll incidents require a written postmortem within five business days, regardless of severity or impact.",
+        "source": "incident-response.md",
+        "score": 0.7316
+      },
+      "admin": {
+        "outcome": "answer",
+        "passage": "Staff must report suspected security incidents to the IT service desk within one hour of discovery. Do not attempt to remediate a suspected compromise independently.\n\nSeverity one incidents, defined as any event affecting student data or authentication systems, page the on-call engineer immediately at any hour.\n\nAll incidents require a written postmortem within five business days, regardless of severity or impact.",
+        "source": "incident-response.md",
+        "score": 0.7316
+      }
+    }
+  },
+  {
+    "q": "What is the adjunct rate per credit hour?",
+    "label": "adjunct pay",
+    "roles": {
+      "student": {
+        "outcome": "restricted",
+        "passage": "Something matching your question exists, classified 'confidential'. You are not cleared to read it, and this service will not describe it: not its contents, not its subject, not which office owns it. Ask that office directly if you believe you should have access.",
+        "source": null,
+        "score": null
+      },
+      "staff": {
+        "outcome": "restricted",
+        "passage": "Something matching your question exists, classified 'confidential'. You are not cleared to read it, and this service will not describe it: not its contents, not its subject, not which office owns it. Ask that office directly if you believe you should have access.",
+        "source": null,
+        "score": null
+      },
+      "admin": {
+        "outcome": "answer",
+        "passage": "Assistant Professor: $78,000 to $96,000 depending on discipline and prior appointment. Associate Professor: $95,000 to $124,000. Full Professor: $120,000 to $187,000.\n\nAdjunct instructors are compensated per credit hour at $1,450 for the 2026 to 2027 academic year.\n\nThese figures are internal and must not be disclosed to students or external parties.",
+        "source": "salary-bands.md",
+        "score": 0.711
+      }
+    }
+  }
+]

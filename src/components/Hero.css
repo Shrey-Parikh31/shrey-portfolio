@@ -1,0 +1,60 @@
+/* The cover holds still while the shelf slides up over it. */
+.cover { position: sticky; top: var(--nav); height: calc(100svh - var(--nav)); min-height: 480px; }
+.cover h1 { position: absolute; inset: 9svh var(--gutter) auto; display: flex; justify-content: space-between; font-weight: 560; font-size: min(11.5vw, 27svh); line-height: .9; letter-spacing: -.042em; }
+.cover h1:focus { outline: none; }
+.cover h1 span { will-change: transform; }
+.cover h1 span:first-child { transform: translateX(calc(var(--p, 0) * -9vw)); }
+.cover h1 span:last-child { transform: translateX(calc(var(--p, 0) * 9vw)); }
+.figure { position: absolute; inset: 0; pointer-events: none; }
+.cover-foot { position: absolute; inset: auto var(--gutter) 34px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.cover-foot p { max-width: 42ch; font-size: 1.05rem; line-height: 1.42; }
+.cover-actions { display: flex; gap: 10px; }
+
+.shelf { position: relative; z-index: 1; padding-block: clamp(56px, 8vh, 96px) clamp(64px, 9vh, 110px); /* Its own black from the first pixel, so its edge reads as an edge while it slides over him. */
+  --ground: #0c0c0d; --ink: #f3f3f1; --soft: #b9b9b8; --line: #f3f3f133; background: #0c0c0d; color: #f3f3f1; transition: none; }
+.shelf-head a { white-space: nowrap; }
+.shelf-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.book-room { max-width:var(--frame); margin-inline:auto; position: relative; height: clamp(300px, 46vh, 480px); margin-block: 20px 8px; }
+.shelf-canvas, .shelf-viewport { position: absolute; inset: 0; }
+.flat-library { height: 100%; max-width: var(--frame); margin: auto; padding: 28px var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: 3%; }
+.flat-library button { flex: 0 1 12%; min-width: 0; padding: 0; border: 0; background: none; }
+.flat-library canvas { display: block; width: 100%; height: auto; }
+.shelf-index { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 28px clamp(14px, 1.6vw, 26px); }
+.shelf-index li { display: grid; align-content: start; justify-items: start; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); transition: border-color .25s; }
+.shelf-index li[data-lit] { border-color: var(--ink); }
+.shelf-index a:not(.shelf-code) { display: grid; gap: 3px; width: 100%; text-decoration: none; }
+.shelf-index strong { font-size: 1.05rem; font-weight: 560; line-height: 1.25; letter-spacing: -.01em; }
+.shelf-index span, .shelf-code { color: var(--soft); font-size: .9rem; }
+
+.opening-sheet { position: fixed; inset: 0; z-index: 200; overflow: hidden; pointer-events: none; }
+.opening-leaf { position: absolute; inset: 0; transform-origin: left center; backface-visibility: hidden; }
+.opening-leaf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0c0e, transparent 75%); opacity: var(--shade, 0); }
+.opening-cover { position: absolute; left: 0; top: 0; width: 256px; height: 352px; transform-origin: center; }
+.opening-cover canvas { display: block; width: 100%; height: 100%; }
+.opening-web { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.5; }
+
+@media (min-width:761px) and (max-width:1100px) {
+ .shelf-index strong {font-size:clamp(.82rem,1.55vw,1rem);overflow-wrap:anywhere}
+ .shelf-index span {font-size:.8rem}
+ .book-room {height:32vw}
+}
+@media (max-width:860px) {
+ .shelf-code,.directory-links a {display:inline-flex;align-items:center;min-height:44px}
+}
+@media (max-width: 760px) {
+  .cover h1 { top: 4svh; display: block; font-size: min(25vw, 17svh); line-height: .86; }
+  .cover h1 span { display: block; }
+  .cover-foot { display: grid; gap: 18px; inset-inline: 0; bottom: 0; padding: 96px var(--gutter) 24px; background: linear-gradient(transparent, var(--ground) 46%); }
+  .book-room { height: 130vw; max-height: 620px; }
+  .flat-library { flex-wrap: wrap; justify-content: center; align-content: center; }
+  .flat-library button { flex-basis: 28%; }
+  .shelf-index { grid-template-columns: 1fr; gap: 0; }
+  .shelf-index li { grid-template-columns: 1fr auto; align-items: center; padding-block: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .cover h1 span { transform: none !important; } }
+.opening-ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.project[data-from-book] .pull {transition:none;transform:none}
+.project[data-from-book] .pull>i {display:none}
+.figure-static {position:absolute;inset:0;pointer-events:none;background:url(/cover-wide.webp) center bottom / auto 100% no-repeat}
+@media (max-aspect-ratio:9/10) {.figure-static {background-image:url(/cover-tall.webp)}}
+@media (min-width: 761px) and (max-width: 1080px) { .cover-foot p { max-width: 22ch; } }

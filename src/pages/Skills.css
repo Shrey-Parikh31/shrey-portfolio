@@ -1,0 +1,31 @@
+/* On the home page it follows Experience on the same paper, so the gap above is already there. */
+.skills-home { padding-bottom: clamp(96px, 15vh, 180px); }
+.skills { position: relative; margin-top: clamp(24px, 4vh, 48px); }
+.skills-read { min-height: 3.2em; max-width: 62ch; color: var(--soft); font-size: 1.1rem; line-height: 1.45; }
+.skills-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(96px, 13vw, 220px); margin-top: 24px; }
+.skills h2 { margin: 34px 0 10px; color: var(--soft); font-size: .95rem; font-weight: 540; letter-spacing: 0; line-height: 1.3; }
+.skills section:first-child h2 { margin-top: 0; }
+.skills ul { padding: 0; list-style: none; }
+/* Solid behind each word, so strands pass under the text instead of through it. */
+.skills button { padding: 0; border: 0; background: var(--ground); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: color .25s; }
+.skills-words ul { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.skills-words button { padding-block: 2px; font-size: clamp(1.35rem, 2.3vw, 2.1rem); font-weight: 520; letter-spacing: -.025em; line-height: 1.2; }
+.skills-places li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid var(--line); }
+.skills-places button { flex: 1; padding-block: 10px; font-size: 1.02rem; }
+.skills-places a { color: var(--soft); font-size: .9rem; }
+/* Once something is picked, everything it doesn't touch steps back. */
+.skills:has([data-picked]) button:not([data-picked], [data-match]) { color: color-mix(in srgb, var(--ink) 34%, var(--ground)); }
+.skills button[data-picked], .skills button[data-match] { color: var(--accent); }
+.skills button[data-picked] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.skills-strands { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.skills-strands path { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: strand .5s ease-out forwards; }
+@keyframes strand { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .skills-strands path { animation: none; stroke-dashoffset: 0; } }
+@media (hover: none) { .skills button { min-height: 44px; } }
+@media (max-width: 900px) {
+  .skills-grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .skills-strands { display: none; }
+  .skills-read { position: sticky; top: 0; z-index: 2; padding-block: 14px; background: var(--ground); }
+}
+/* The home page has a fixed bar on top; the sentence waits below it. */
+@media (max-width: 900px) { .skills-home .skills-read { top: var(--nav); } }

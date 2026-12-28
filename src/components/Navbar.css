@@ -1,0 +1,60 @@
+.navbar { position: sticky; top: 0; z-index: 100; background: var(--ground); }
+.navbar-inner { display: flex; align-items: center; gap: 28px; height: var(--nav); max-width: var(--frame); margin: auto; padding-inline: var(--gutter); }
+.brand { font-weight: 580; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+/* One column per stop; the track and ticks start and end at the middle of the first and last column. */
+.route { --stops: 7; position: relative; display: grid; grid-template-columns: repeat(var(--stops), minmax(0, 1fr)); width: clamp(480px, 49vw, 740px); margin-left: auto; }
+.route-track { position: absolute; inset: 11px calc(50% / var(--stops)) auto; height: 1px; background: var(--line); }
+.route-track i { position: absolute; inset: 0; transform: translateX(var(--travel, 0%)); }
+.route-track i::before { content: ""; position: absolute; width: 18px; height: 18px; translate: -50% -50%; background: currentColor; mask: url("/tracer.svg") center / contain no-repeat; }
+.route a { padding: 22px 0 6px; text-align: center; color: var(--soft); font-size: .85rem; text-decoration: none; transition: color .2s; }
+.route a:is([aria-current], :hover) { color: var(--ink); }
+.route-node { display: none; }
+.nav-search { display: flex; align-items: center; gap: 4px; min-height: 38px; padding: 0 7px 0 15px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--ink) 7%, transparent); font-size: .88rem; transition: background .2s; }
+.nav-search:hover { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.nav-search span { margin-right: 10px; }
+.nav-search kbd { display: grid; place-items: center; min-width: 23px; height: 23px; padding: 0 6px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 14%, transparent); font: 540 .78rem var(--sans); }
+.nav-search kbd:last-child { border-radius: 6px 12px 12px 6px; }
+.route-toggle { min-height: 44px; padding: 0; border: 0; background: none; }
+.route-toggle { display: none; }
+@media (max-width: 860px) {
+  :root { --nav: 56px; }
+  .navbar-inner { gap: 10px; }
+  .route-toggle { display: flex; align-items: center; gap: 7px; margin-left: auto; font-size: .92rem; }
+  .route-toggle img { display: none; }
+  .route { display: none; position: absolute; top: 100%; left: 0; right: 0; width: auto; padding: 8px var(--gutter) 20px; background: var(--ground); border-bottom: 1px solid var(--line); }
+  .route.route-open { display: grid; grid-template-columns: 1fr; }
+  .route-track { display: none; }
+  .nav-search { padding-right: 15px; } .nav-search span { margin: 0; } .nav-search kbd { display: none; }
+  .route a { padding: 11px 0; text-align: left; font-size: 1.5rem; letter-spacing: -.02em; }
+}
+.resume-link {font-size:.88rem;text-decoration:none;padding-block:12px}
+.resume-link:hover {text-decoration:underline}
+.work-pins { display: none; }
+@media (min-width: 861px) {
+  .route .mobile-resume { display: none; }
+  /* One tick per project, standing where the marker will be when that project is on screen. */
+  .work-pins { position: absolute; inset: 0 calc(50% / var(--stops)) auto; height: 0; z-index: 2; display: block; }
+  .work-pins a { position: absolute; left: var(--at, 0%); top: 0; display: block; width: 13px; height: 23px; padding: 0; translate: -50% 0; }
+  .work-pins a::before { content: ""; position: absolute; left: 50%; top: 8px; width: 1.5px; height: 7px; translate: -50% 0; background: currentColor; opacity: .55; transition: height .16s, top .16s, opacity .16s; }
+  .work-pins a:is(:hover, :focus-visible, [data-current])::before { top: 5px; height: 13px; opacity: 1; }
+  .work-pins span { position: absolute; top: 26px; left: 50%; translate: -50% 0; visibility: hidden; white-space: nowrap; padding: 6px 13px 7px; background: var(--ink); color: var(--ground); border-radius: 999px; }
+  .work-pins a:is(:hover, :focus-visible) span { visibility: visible; }
+}
+@media(min-width:861px) and (max-width:1040px){
+ .navbar-inner{gap:16px}
+ .route {width: min(58vw,560px)}
+ .nav-search kbd{display:none}
+ .nav-search {padding-inline:12px}
+ .nav-search span{margin:0}
+}
+@media(max-width:860px){
+ .resume-link{display:none}
+ .route.route-open{max-height:calc(100dvh - var(--nav));overflow:auto}
+ .nav-search{min-height:44px}
+}
+@media(max-width:420px){
+ .navbar-inner{gap:7px}
+ .route-toggle{font-size:.83rem;gap:4px}
+ .brand{font-size:.91rem}
+ .nav-search{font-size:.84rem;padding-inline:9px}
+}
