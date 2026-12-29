@@ -3,12 +3,12 @@ import { width } from "../data/clot.mjs";
 // Ground, ink, accent. Grounds match what the book opens onto (index.css; RBAC matches its paper file), so it opens into its own colour.
 export const tones = {
   "redacted-city": ["#eceae4", "#191a1c", "#b3261a"],
+  stagerush: ["#3a0d14", "#fbefe6", "#ffb454"],
   "margin-notes": ["#e8edf2", "#14233f", "#1d4ed8"],
   "top-speed": ["#d5ddd6", "#101512", "#a82a16"],
   "last-bit": ["#0f2e2b", "#eaf5f1", "#7fe0c3"],
   plugins: ["#1e1433", "#f1edf8", "#c5a6ff"],
   "clot-curve": ["#f1e2df", "#2a1114", "#a3202c"],
-  blueprint: ["#0f2a63", "#eef4ff", "#9cc8ff"],
 };
 
 // Where the drawing sits on the 512 by 704 cover, and the units it is drawn in.
@@ -95,11 +95,26 @@ export function pieces(id, { p = 0, x: px = null, y: py = null, v = 0, t = 0 } =
       { x: 212.2, y: 125 - 93 * clamp(p ? s * 2.4 - 1 : 1), w: 3, h: 186 * clamp(p ? s * 2.4 - 1 : 1), c: accent, a: 1 },
     ];
   }
-  // Three peaks at different wavelengths slide until they agree. Only their widths still differ.
-  return [0, 1, 2].map((j) => ({ c: j === 0 ? accent : ink, a: j === 2 ? .42 : 1, line: 2, pts: along((k) => {
-    const x = k * 480, centre = mix(210 + j * 26, 236 + (px === null ? 0 : (mx - 240) * .18), s);
-    return [x, 223 - 185 / (1 + ((x - centre) / (18 + j * 12)) ** 2)];
-  }) }));
+  if (id === "stagerush") {
+    // A house of 96 seats fills as the cover wakes. The seat under the pointer is held for one fan, never two.
+    const seats = Array.from({ length: SEATS }, (_, i) => seat(i));
+    const held = !p ? -1 : seats.reduce((best, at, i) => (Math.hypot(at.x + 9 - mx, at.y + 7 - my) < Math.hypot(seats[best].x + 9 - mx, seats[best].y + 7 - my) ? i : best), 0);
+    return [
+      { x: 120, y: 12, w: 240, h: 7, c: ink, a: 1 },
+      ...seats.map(({ x, y }, i) => {
+        const sold = (i * 37) % SEATS / SEATS < s;
+        return { x, y, w: 18, h: 14, c: i === held ? accent : ink, a: 1, line: sold || i === held ? 0 : 2 };
+      }),
+    ];
+  }
+  throw new Error(`No cover drawing for ${id}`);
+}
+
+// Six rows of sixteen that curve around the stage, with an aisle down the middle.
+export const SEATS = 96;
+export function seat(i) {
+  const row = Math.floor(i / 16), col = i % 16;
+  return { row, col, x: 25 + col * 26 + (col > 7 ? 14 : 0), y: 48 + row * 32 + (1 - ((col - 7.5) / 7.5) ** 2) * 10 };
 }
 
 /** Draws pieces in whatever units the context is already in. */

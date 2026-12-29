@@ -141,6 +141,21 @@ export const work = [
       "text": "Hospitals use a test called TEG, which draws a curve as a clot forms and breaks down. Our team of four is building a web prototype that rebuilds the curve from an image and works out four numbers doctors use. We have written the requirements and are now on the design."
     },
     "links": []
+  },
+  {
+    "name": "StageRush",
+    "what": "A ticket shop for concerts and movies that stays fair when a crowd clicks at once.",
+    "story": {
+      "text": "Fans sign in with a phone number and get a random place in line that survives a refresh. Postgres locks a seat’s row while it checks and claims it, so only one person gets it, and if the bank’s answer is lost, the charge is asked for again with the same key, so nobody pays twice. The shows, the bank and the texts are pretend."
+    },
+    "stats": [
+      { "value": "180/180", "label": "seats sold to 500 pretend fans in one run, with 0 of 8,760 requests failed" },
+      { "value": "0", "label": "seats sold twice, and 0 cards charged twice" },
+      { "value": "129", "label": "server tests, plus 44 browser tests in Chrome’s and Safari’s engines" }
+    ],
+    "links": [
+      { "label": "Source", "href": "https://github.com/Shrey-Parikh31/stagerush" }
+    ]
   }
 ];
 
@@ -377,10 +392,10 @@ export const caseStudy = {
 // The shelf, in order. `code` is the repository a book links to, when there is a public one.
 export const universes = [
   { "id": "redacted-city", "name": "Document search", "project": "RBAC RAG Assistant", "code": "https://github.com/Shrey-Parikh31/rbac-rag-assistant" },
+  { "id": "stagerush", "name": "Ticket sales", "project": "StageRush", "code": "https://github.com/Shrey-Parikh31/stagerush" },
   { "id": "margin-notes", "name": "Education", "project": "AI Classroom Assistant", "code": "https://github.com/Shrey-Parikh31/highschool-rag-chatbot" },
   { "id": "last-bit", "name": "Firmware review", "project": "Optic Review Lab", "code": "https://github.com/Shrey-Parikh31/optic-review-lab" },
   { "id": "top-speed", "name": "Mobile telemetry", "project": "DriveScore", "code": "https://github.com/Shrey-Parikh31/drivescore" },
   { "id": "plugins", "name": "Developer tools", "project": "Claude Code plugins", "code": "https://github.com/Shrey-Parikh31/tool-picker" },
-  { "id": "clot-curve", "name": "Medical imaging", "project": "TEG Image Reader" },
-  { "id": "blueprint", "name": "Computational optics", "project": "Photonics Inverse Design", "code": "https://github.com/Shrey-Parikh31/photonics-inverse-design" }
+  { "id": "clot-curve", "name": "Medical imaging", "project": "TEG Image Reader" }
 ];

@@ -8,7 +8,7 @@ const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const soft = Number(css.match(/--soft: color-mix\(in srgb, var\(--ink\) (\d+)%/)[1]) / 100;
 const palettes = [...css.matchAll(/\[data-on="(\w+)"\]\s*\{ --ground: (#\w{6}); --ink: (#\w{6}); --accent: (#\w{6});/g)];
-assert.equal(palettes.length, 10, "expected ten section palettes");
+assert.equal(palettes.length, 11, "expected eleven section palettes");
 const check = (name, fg, bg) => assert(ratio(fg, bg) >= 4.5, `${name}: ${ratio(fg, bg).toFixed(2)} < 4.5`);
 for (const [, name, g, i, a] of palettes) {
   const [ground, ink, accent] = [g, i, a].map(rgb);

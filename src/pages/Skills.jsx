@@ -45,13 +45,16 @@ export default function Skills() {
     onClick: () => { setPeek(null); setHeld(isHeld(k, n) ? null : [k, n]); },
     onFocus: () => { if (!held) setPeek([k, n]); },
     onPointerEnter: (e) => { if (e.pointerType === "mouse" && !held) setPeek([k, n]); },
+    // A preview lets go when the pointer or focus leaves; a held pick stays.
+    onPointerLeave: () => setPeek((p) => (p?.[0] === k && p[1] === n ? null : p)),
+    onBlur: () => setPeek((p) => (p?.[0] === k && p[1] === n ? null : p)),
   });
   const read = !pick ? `${total} skills from ${places.length} places. Pick a skill to see where I used it, or a place to see what it took.`
     : (kind === "skill" ? `${name}, used in ${matches.join(", ")}.` : `${name}: ${matches.join(", ")}.`) + (held ? " Pick it again to let go." : "");
 
   return <div className="skills" ref={box}>
     <p className="skills-read" aria-live="polite">{read}</p>
-    <svg className="skills-strands" aria-hidden="true">{strands.map((d) => <path key={d} d={d} pathLength="1" />)}</svg>
+    <svg className="skills-strands" aria-hidden="true">{strands.map((d, i) => <path key={i + d} d={d} pathLength="1" />)}</svg>
     <div className="skills-grid">
       <div className="skills-words">
         {kinds.map(([group, skills]) => <section key={group}>

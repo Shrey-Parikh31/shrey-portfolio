@@ -26,6 +26,7 @@
 [data-on="cover"]  { --ground: #213fae; --ink: #f7f7f5; --accent: #ffffff; }
 [data-on="shelf"]  { --ground: #0c0c0d; --ink: #f3f3f1; --accent: #ffffff; }
 [data-on="file"]   { --ground: #191a1c; --ink: #eceae4; --accent: #ff7a66; }
+[data-on="stage"]  { --ground: #3a0d14; --ink: #fbefe6; --accent: #ffb454; }
 [data-on="notes"]  { --ground: #e8edf2; --ink: #14233f; --accent: #1d4ed8; }
 [data-on="firmware"] { --ground: #0f2e2b; --ink: #eaf5f1; --accent: #7fe0c3; }
 [data-on="road"]   { --ground: #d5ddd6; --ink: #101512; --accent: #a82a16; }

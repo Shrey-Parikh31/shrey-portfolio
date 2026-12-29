@@ -36,7 +36,7 @@ export default function Navbar({ onOpenPalette }) {
       const [work, research] = [tops[1], tops[2]];
       const project = projects.findLastIndex(el => el.getBoundingClientRect().top <= line);
       pins.forEach((pin, i) => {
-        pin.toggleAttribute("data-current", (index === 1 || index === 2) && i === project);
+        pin.toggleAttribute("data-current", index === 1 && i === project);
         const step = 100 / (stops.length - 1); // Work is stop 1 and Research stop 2, so the ticks fill the gap between them.
         pin.style.setProperty("--at", step + (projects[i].getBoundingClientRect().top - work) / (research - work) * step + "%");
       });

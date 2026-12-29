@@ -6,6 +6,11 @@ const notes = {
     "Documents are filtered by access level before anything is ranked, so a restricted one never competes for the answer. The student sees the level they would need, never the filename or the text.",
     "I’d count how often an ordinary question sets off a warning, and give staff individual accounts so access follows the person.",
   ],
+  stagerush: [
+    "Many fans click the same seat at the same moment, and exactly one may get it. An unpaid hold also has to free itself, even if the server crashes.",
+    "Postgres locks the seat rows in order, and a hold simply runs out by the database’s clock, so no cleanup job is needed. A seat moves to paying before the bank is called, and a lost answer is asked for again with the same key.",
+    "Anyone can sign in as any number until real text messages are added, so it can’t face the public yet. That comes first, then a public site on AWS.",
+  ],
   "margin-notes": [
     "The same API key gave my laptop and the live site two separate document stores. A file uploaded to one didn’t exist in the other.",
     "Each site now loads its documents through its own upload endpoint. Access is enforced at the search: a student’s question only ever reads the shared files, so there’s nothing to hide in the answer.",

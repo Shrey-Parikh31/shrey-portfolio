@@ -57,6 +57,7 @@ export default function Drive() {
   }
   const [trip,setTrip]=useState(null);
   const [events, setEvents] = useState([]);
+  const [seen, setSeen] = useState(null); // the latest crossing the wait kept from counting
   useEffect(() => {
     const el = canvas.current, ctx = el.getContext("2d");
     let detect = makeDetector(), pull = linear();
@@ -79,7 +80,8 @@ export default function Drive() {
       trace.forEach((g, i) => { const x = i * step, y = mid - Math.max(-1.1, Math.min(1.1, g)) * unit; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
       ctx.stroke();
       ctx.fillStyle = accent;
-      for (const m of marks) { const x = (m.tick - tick + KEEP - 1) * step; if (x > 0) { ctx.beginPath(); ctx.arc(x, mid - Math.max(-1.1, Math.min(1.1, m.g)) * unit, 5, 0, 7); ctx.fill(); } }
+      ctx.strokeStyle = accent;
+      for (const m of marks) { const x = (m.tick - tick + KEEP - 1) * step; if (x > 0) { ctx.beginPath(); ctx.arc(x, mid - Math.max(-1.1, Math.min(1.1, m.g)) * unit, m.same ? 4 : 5, 0, 7); if (m.same) ctx.stroke(); else ctx.fill(); } }
     }
     reset.current = (events) => {
       const count=Math.min(KEEP,tick);
@@ -89,14 +91,19 @@ export default function Drive() {
       hand.current={y:0,at:0,speed:0,last:0,push:0};
       detect=makeDetector(); pull=linear();
       if(!sensing)detect({x:0,y:0,z:1},0);
-      setEvents([]); draw();
+      setEvents([]); setSeen(null); draw();
     };
     // Switching between the hand and the sensor starts a clean trip, since each has its own idea of down.
     began.current = (on) => { sensing = on; reset.current([]); setTrip(null); };
     function push(g, hit) {
       tick++;
       trace.push(g); trace.shift();
-      if (hit) { marks.push({ tick, g }); if (marks.length > 12) marks.shift(); setEvents((list) => [...list, { ...hit, id: tick }]); }
+      // Over the limit but inside the app's 1.5 second wait: the same move, so it gets a hollow dot and no event.
+      const same = !hit && Math.abs(g) >= CONFIG.threshold && !(marks.at(-1)?.tick >= tick - 2);
+      if (hit || same) marks.push({ tick, g, same });
+      while (marks[0]?.tick <= tick - KEEP) marks.shift();
+      if (hit) { setEvents((list) => [...list, { ...hit, id: tick }]); setSeen(null); }
+      else if (same) setSeen({ type: g < 0 ? "harsh_brake" : "harsh_accel", g: Math.abs(g) });
       draw();
     }
     function sample() {
@@ -108,7 +115,8 @@ export default function Drive() {
       if (calm && Math.abs(h.speed) + Math.abs(h.last) + Math.abs(h.push) < .02) return;
       // Light road noise, and one hard brake to start with, so the trace reads as a drive before it is touched.
       if (++shown === 16 && !calm) h.push = -.62;
-      const g = (Math.random() - .5) * .07 + (h.speed - h.last) / (1 / HZ) / 38 + h.push;
+      // Gain tuned so an ordinary up or down stroke crosses the limit; capped so a flick doesn't read as a crash.
+      const g = Math.max(-1.2, Math.min(1.2, (Math.random() - .5) * .07 + (h.speed - h.last) / (1 / HZ) / 26 + h.push));
       h.last = h.speed; h.speed *= .55; h.push *= .35;
       // Flat phone: gravity on z, the road on y, exactly how the app reads it.
       // Real time, not ticks: with motion reduced the trace pauses, and the gap between events must still pass.
@@ -129,13 +137,14 @@ export default function Drive() {
   return <figure className="drive">
     <canvas ref={canvas} data-print="" onPointerMove={move} role="img" aria-label="Live acceleration trace. Dashed lines mark the 0.30 g limit." />
     <div className="drive-read">
-      <p aria-live="polite">{latest ? <><b>{latest.type === "harsh_brake" ? "Harsh brake" : "Hard acceleration"}</b> {Math.abs(latest.g).toFixed(2)} g</> : sense === "on" ? "Push your phone forward, then stop it hard." : canSense ? "Press Brake, or use your phone’s own sensor." : "Flick up to accelerate, down to brake."}</p>
+      <p aria-hidden={latest ? "true" : undefined}>{seen ? <><b>{seen.type === "harsh_brake" ? "Harsh brake" : "Hard acceleration"}</b> {seen.g.toFixed(2)} g, same move, not counted</> : latest ? <><b>{latest.type === "harsh_brake" ? "Harsh brake" : "Hard acceleration"}</b> {Math.abs(latest.g).toFixed(2)} g</> : sense === "on" ? "Push your phone forward, then stop it hard." : canSense ? "Press Brake, or use your phone’s own sensor." : "Flick up to accelerate, down to brake."}</p>
+      <p className="sr-only" aria-live="polite">{latest && `${latest.type === "harsh_brake" ? "Harsh brake" : "Hard acceleration"} ${Math.abs(latest.g).toFixed(2)} g`}</p>
       <p className="drive-score"><b>{score(events, 1)}</b> score</p>
       <div>{canSense && sense !== "none" && <button aria-pressed={sense === "on"} onClick={useSensor}>{sense === "on" ? "Stop the sensor" : "Use this phone’s sensor"}</button>}
         {sense !== "on" && <><button onClick={() => { hand.current.push = -.7; }}>Brake</button><button onClick={() => { hand.current.push = .7; }}>Accelerate</button></>}
         {events.length > 0 && <button onClick={() => reset.current(events)}>New trip</button>}</div>
     </div>
-    <figcaption>{sense === "on" ? "Real readings from your phone’s sensor. They stay on this page." : sense === "none" ? "This phone shared no readings, so the buttons stand in for a car." : canSense ? "The buttons stand in for a car." : "Your hand stands in for the phone."} The detection is the app’s own code, reading ten times a second.</figcaption>
+    <figcaption>{sense === "on" ? "Real readings from your phone’s sensor. They stay on this page." : sense === "none" ? "This phone shared no readings, so the buttons stand in for a car." : canSense ? "The buttons stand in for a car." : "Your hand stands in for the phone."} The detection is the app’s own code, reading ten times a second. It counts one event per move, so a push within 1.5 seconds of the last one gets a hollow dot instead.</figcaption>
     {trip && <Trip key={trip.key} trip={trip}/>}
   </figure>;
 }

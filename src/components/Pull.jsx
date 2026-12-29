@@ -13,7 +13,8 @@ export default function Pull({ children }) {
       if (entry.isIntersecting) { el.dataset.pull = "go"; seen.disconnect(); }
     }, { rootMargin: "0px 0px -18% 0px" });
     seen.observe(el);
-    return () => seen.disconnect();
+    // Clear the flag too, or an effect run again once the demo is in view would leave it waiting forever.
+    return () => { seen.disconnect(); delete el.dataset.pull; };
   }, []);
   return <div className="pull" ref={ref}><i aria-hidden="true" />{children}</div>;
 }

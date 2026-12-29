@@ -1,4 +1,5 @@
-import { STEPS } from "./bookCovers";
+import { SEATS, seat, STEPS } from "./bookCovers";
+import { COLS, ROWS } from "./Rush";
 
 // Where each piece of a cover's drawing belongs in that project's demo, in screen pixels.
 const gone = (at) => ({ ...at, a: 0 });
@@ -59,9 +60,13 @@ const PLACES = {
     const [top, bottom] = [...el.querySelectorAll("polyline")].map((line) => trace(line, el)), widest = rect(el.querySelector("[data-widest]"));
     return [gone(top), gone(bottom), top, bottom, { x: widest.x, y: widest.y, w: 2, h: widest.h, c: ink(el.querySelector("[data-widest]"), "stroke"), a: 1 }];
   },
-  blueprint(el) {
-    const [model, full] = [...el.querySelectorAll("polyline")].map((line) => trace(line, el));
-    return [model, full, gone(full)];
+  stagerush(el) {
+    // The cover's six rows of sixteen spread over the demo's ten rows of eighteen, each seat to the one in the same place.
+    const seats = [...el.querySelectorAll("[data-seat]")], c = ink(el);
+    return [{ ...rect(el.querySelector(".rush-stage")), c, a: 1 }, ...Array.from({ length: SEATS }, (_, i) => {
+      const { row, col } = seat(i);
+      return { ...rect(seats[Math.round(row * (ROWS - 1) / 5) * COLS + Math.round(col * (COLS - 1) / 15)]), c, a: 1, line: 1 };
+    })];
   },
 };
 

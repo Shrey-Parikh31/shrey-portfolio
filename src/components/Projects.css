@@ -51,8 +51,8 @@
 
 /* Shared by the demos. */
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-.pills button, .drive-read button { min-height: 40px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 999px; background: none; font-size: .93rem; }
-.pills button:hover, .drive-read button:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.pills button, .drive-read button, .rush-act button { min-height: 40px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 999px; background: none; font-size: .93rem; }
+.pills button:hover, .drive-read button:hover, .rush-act button:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
 .pills button::first-letter { text-transform: uppercase; }
 .pills button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
 .project-proof input[type="range"] { width: 100%; height: 28px; margin: 0; accent-color: var(--accent); }
@@ -161,7 +161,7 @@
 .scan-steps {margin-bottom:16px}
 .clot-explain {min-height:6.6rem;margin:22px 0 26px}
 @media(max-width:760px) {
-  .project-links a,.file button,.pills button,.drive-read button,.decoder th button {min-height:44px}
+  .project-links a,.file button,.pills button,.drive-read button,.rush-act button,.decoder th button {min-height:44px}
   .decoder :is(td,th) {font-size:.84rem;padding-right:4px}
   .decoder table {overflow-wrap:anywhere;table-layout:fixed}
   .decoder table th:first-child {width:19%}
@@ -200,3 +200,15 @@
 .spheres { margin-top: clamp(56px, 8vw, 110px); }
 @media (max-width: 640px) { .file-compare { grid-template-columns: 1fr; } .spectrum text { font-size: 19px; } .spectrum .tick { font-size: 18px; } }
 @media (prefers-reduced-motion: reduce) { .spectrum .half line { animation: none; } }
+
+/* StageRush: a seat map. Free seats are outlines, a held seat takes the marquee colour, a sold one fills in. */
+.rush svg { display: block; width: 100%; height: auto; cursor: pointer; }
+.rush-stage { fill: var(--ink); }
+.rush rect[data-seat] { fill: transparent; stroke: color-mix(in srgb, var(--ink) 55%, transparent); stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.rush rect[data-state="free"]:hover { stroke: var(--accent); }
+.rush rect[data-state="held"] { fill: var(--accent); stroke: var(--accent); }
+.rush rect[data-state="sold"] { fill: var(--ink); stroke: var(--ink); }
+.rush-read { min-height: 3em; margin-top: 18px; font-size: 1.1rem; }
+.rush-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.rush figcaption { margin-top: 16px; }
+@media (prefers-reduced-motion: reduce) { .rush rect[data-seat] { transition: none; } }

@@ -10,6 +10,7 @@ import Decoder from "./Decoder";
 import Drive from "./Drive";
 import Spectrum from "./Spectrum";
 import Plugins from "./Plugins";
+import Rush from "./Rush";
 import "./Projects.css";
 
 const ROLES = ["student", "staff", "admin"];
@@ -29,8 +30,9 @@ function useTyped(text) {
 }
 
 /** One project: what it is on the left, the thing itself on the right, the measurements underneath. */
-function Project({ id, ground, children, what, more, links, stats, note }) {
-  const u = universes.find((book) => book.id === id);
+function Project({ id, ground, title, children, what, more, links, stats, note }) {
+  // Research has a section but no book on the shelf.
+  const book = universes.find((u) => u.id === id), u = book ?? { id, project: title };
   return <section id={u.id} className={`project project-${ground}`} data-ground={ground} aria-labelledby={`${u.id}-h`}>
     <div className="wrap project-grid">
       <div className="project-text">
@@ -39,12 +41,12 @@ function Project({ id, ground, children, what, more, links, stats, note }) {
         <p className="project-more">{more}</p>
         <ul className="project-links">
           {links.map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a></li>)}
-          <li><a className="project-back" onClick={event => {
+          {book && <li><a className="project-back" onClick={event => {
             if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
             event.preventDefault();
             history.pushState({shelfBook:id}, "", "#book-" + id);
             window.dispatchEvent(new CustomEvent("portfolio:return", {detail:id}));
-          }} href={`#book-${u.id}`}>Back to the shelf</a></li>
+          }} href={`#book-${u.id}`}>Back to the shelf</a></li>}
           <li><Copy value={new URL("#"+id, location.href).href} label={"Copy link to "+u.project}>Copy link</Copy></li>
         </ul>
         <Notes id={id} />
@@ -208,10 +210,11 @@ function Spheres() {
 }
 
 export default function Projects() {
-  const [rbac, classroom, drive, plugins, optic, teg] = work;
+  const [rbac, classroom, drive, plugins, optic, teg, stagerush] = work;
   const fields = (p) => ({ what: p.what, more: p.story.text, links: p.links, stats: p.stats });
   return <div id="work">
     <Project id="redacted-city" ground="file" {...fields(rbac)} note={<CaseFile />}><Refusal /></Project>
+    <Project id="stagerush" ground="stage" {...fields(stagerush)} note={<p className="project-note">It has only run on one laptop. Real text messages come before it goes online.</p>}><Rush /></Project>
     <Project id="margin-notes" ground="notes" {...fields(classroom)} stats={null}>
       <Classroom />
     </Project>
@@ -219,8 +222,8 @@ export default function Projects() {
     <Project id="top-speed" ground="road" {...fields(drive)}><Drive /></Project>
     <Project id="plugins" ground="plugin" {...fields(plugins)}><Plugins /></Project>
     <Project id="clot-curve" ground="clinic" {...fields(teg)} note={<p className="project-note">Senior capstone, 2026 to 2027. Team of four.</p>}><Clot /></Project>
-    <Project id="blueprint" ground="optics" what={research.title} more={research.abstract}
-      links={[{ label: "Research code", href: universes.at(-1).code }]}
+    <Project id="blueprint" ground="optics" title="Photonics Inverse Design" what={research.title} more={research.abstract}
+      links={[{ label: "Research code", href: "https://github.com/Shrey-Parikh31/photonics-inverse-design" }]}
       note={<p className="project-note">{research.role}, advised by {research.advisor}. {research.honors.join(". ")}.</p>}>
       <Spectrum /><Spheres />
     </Project>
