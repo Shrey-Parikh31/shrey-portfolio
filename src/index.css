@@ -9,7 +9,7 @@
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --frame: 1480px;
-  --gutter: clamp(20px, 4.4vw, 72px);
+  --gutter: max(clamp(20px, 4.4vw, 72px), env(safe-area-inset-left), env(safe-area-inset-right)); /* clears the notch when a phone is held sideways */
   --nav: 64px;
 }
 
@@ -27,10 +27,11 @@
 [data-on="shelf"]  { --ground: #0c0c0d; --ink: #f3f3f1; --accent: #ffffff; }
 [data-on="file"]   { --ground: #191a1c; --ink: #eceae4; --accent: #ff7a66; }
 [data-on="stage"]  { --ground: #3a0d14; --ink: #fbefe6; --accent: #ffb454; }
+[data-on="gate"]   { --ground: #25290f; --ink: #f4f3e4; --accent: #d9e06c; }
 [data-on="notes"]  { --ground: #e8edf2; --ink: #14233f; --accent: #1d4ed8; }
 [data-on="firmware"] { --ground: #0f2e2b; --ink: #eaf5f1; --accent: #7fe0c3; }
 [data-on="road"]   { --ground: #d5ddd6; --ink: #101512; --accent: #a82a16; }
-[data-on="plugin"] { --ground: #1e1433; --ink: #f1edf8; --accent: #c5a6ff; }
+[data-on="plugin"] { --ground: #2f1f17; --ink: #f8efe8; --accent: #f2a97e; }
 [data-on="clinic"] { --ground: #f1e2df; --ink: #2a1114; --accent: #a3202c; }
 [data-on="optics"] { --ground: #0f2a63; --ink: #eef4ff; --accent: #9cc8ff; }
 [data-on="paper"]  { --ground: #f3f3f1; --ink: #141516; --accent: #213fae; }
@@ -45,6 +46,9 @@ h2 { font-weight: 560; font-size: clamp(2.6rem, 5.6vw, 5.6rem); line-height: .98
 h3 { font-weight: 600; font-size: 1.15rem; line-height: 1.3; letter-spacing: -.01em; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .28em; }
 button { font: inherit; color: inherit; cursor: pointer; }
+h1, h3 { text-wrap: balance; }
+p, dd, figcaption { text-wrap: pretty; } /* no single word left alone on a last line */
+input, textarea { caret-color: var(--accent); }
 ::selection { background: var(--ink); color: var(--ground); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -105,3 +109,14 @@ h2[tabindex="-1"]:focus {outline:none}
   .portfolio-shell .desk label:has([type="checkbox"]) { min-height: 44px; }
   .portfolio-shell :is(.origin-more, .shelf-head) a { display: inline-block; padding-block: 12px; }
 }
+/* The pause button: everything that would animate jumps to its end, as the system setting would ask. */
+html[data-still] *, html[data-still] *::before, html[data-still] *::after, html[data-still] ::details-content { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+/* Things that open, open smoothly: every details panel grows to its height, and rows that appear rise into place.
+   Browsers without these features simply open at once, as before. */
+@supports selector(::details-content) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow-y: clip; opacity: 0; transition: block-size .42s cubic-bezier(.2, .7, .2, 1), opacity .3s ease, content-visibility .42s allow-discrete; }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+}
+.captions li, .directory-group li, .stat-more { transition: opacity .4s ease, translate .4s cubic-bezier(.2, .7, .2, 1); @starting-style { opacity: 0; translate: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { details::details-content, .captions li, .directory-group li, .stat-more { transition: none; } }

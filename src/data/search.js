@@ -1,8 +1,8 @@
 const terms = [
   [/React|Angular|Figma|Three\.js/i, "frontend front end ui ux"],
   [/Kubernetes|ASP\.NET|Node\.js|MCP|PostgreSQL|server|API\b/i, "backend back end services"],
-  [/Kubernetes|Terraform|Linux|Postfix/i, "infrastructure devops cloud"],
-  [/PyTorch|Gemini|\bRAG\b|classifier|AI Classroom/i, "ai ml machine learning"],
+  [/Kubernetes|Terraform|Linux|Postfix|Prometheus/i, "infrastructure devops cloud"],
+  [/PyTorch|Gemini|vLLM|\bRAG\b|classifier|AI Classroom/i, "ai ml machine learning"],
   [/Arduino|sensor|firmware|optic module/i, "embedded systems hardware"],
   [/caption|audio description/i, "accessibility a11y"],
 ];

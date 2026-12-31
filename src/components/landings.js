@@ -60,6 +60,10 @@ const PLACES = {
     const [top, bottom] = [...el.querySelectorAll("polyline")].map((line) => trace(line, el)), widest = rect(el.querySelector("[data-widest]"));
     return [gone(top), gone(bottom), top, bottom, { x: widest.x, y: widest.y, w: 2, h: widest.h, c: ink(el.querySelector("[data-widest]"), "stroke"), a: 1 }];
   },
+  "rush-hour"(el) {
+    // Bar for bar: the cover draws the same recorded run.
+    return [...el.querySelectorAll("rect")].map((bar) => ({ ...rect(bar), c: ink(bar, "fill"), a: Number(ink(bar, "opacity")) }));
+  },
   stagerush(el) {
     // The cover's six rows of sixteen spread over the demo's ten rows of eighteen, each seat to the one in the same place.
     const seats = [...el.querySelectorAll("[data-seat]")], c = ink(el);

@@ -1,5 +1,5 @@
 /* On the home page it follows Experience on the same paper, so the gap above is already there. */
-.skills-home { padding-bottom: clamp(96px, 15vh, 180px); }
+.skills-home { scroll-margin-top: 32px; padding-bottom: clamp(96px, 15vh, 180px); }
 .skills { position: relative; margin-top: clamp(24px, 4vh, 48px); }
 .skills-read { min-height: 3.2em; max-width: 62ch; color: var(--soft); font-size: 1.1rem; line-height: 1.45; }
 .skills-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(96px, 13vw, 220px); margin-top: 24px; }

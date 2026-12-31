@@ -3,18 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
-      content="Shrey Parikh studies computer science at Penn State Harrisburg. Explore his software projects, research on a rehab insole and work experience."
+      content="Shrey Parikh studies computer science at Penn State Harrisburg. Try his AI, evaluation and platform projects in the browser, with the numbers behind each one."
     />
     <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       // Only the home page shows the figure, so only it fetches him early.
       if (location.pathname === "/") document.head.append(Object.assign(document.createElement("link"), { rel: "preload", href: "/models/miles.glb", as: "fetch", crossOrigin: "anonymous" }));
     </script>
-    <meta property="og:title" content="Shrey Parikh, software engineer" />
-    <meta property="og:description" content="Seven interactive projects, research and experience." />
+    <!-- The inner pages are full page loads; browsers that can will have one ready by the time a hovered link is clicked. -->
+    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/(about|work|skills|resume|linkedin|github|email)"},"eagerness":"moderate"}]}</script>
+    <meta property="og:title" content="Shrey Parikh, AI and platform engineering" />
+    <meta property="og:description" content="Eight interactive projects, research and experience." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="__SITE__/cover-share.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -22,7 +24,7 @@
     <meta property="og:image:alt" content="Shrey Parikh on the cobalt portfolio cover" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="__SITE__/cover-share.jpg" />
-    <title>Shrey Parikh, software engineer</title>
+    <title>Shrey Parikh, AI and platform engineering</title>
   </head>
   <body>
     <div id="root"></div>

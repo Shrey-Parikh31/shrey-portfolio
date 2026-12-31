@@ -7,7 +7,11 @@ const ASKS = [
   ["ugh the login thing is broken again, worked fine yesterday", ["engineering:debug", "claude-mem:mem-search", "Sentry", "Vercel"], "login_fix"],
   ["site's down and customers are emailing, what do i do first", ["engineering:incident-response", "Sentry", "Gmail", "engineering:debug"], "site_down"],
   ["can u look over what i did today before i push, feel like i broke something", ["code-review", "engineering:code-review", "engineering:debug"], "review"],
+  ["pushed an hour ago and the site still shows the old version??", ["Vercel", "engineering:debug", "engineering:deploy-checklist"], "old_version"],
+  ["boss wants me to present this tmrw, can you make it into slides", ["anthropic-skills:pptx", "claude-mem:wowerpoint", "small-business:canva-creator"], "slides"],
+  ["Write a SQL query for 30-day retention by signup cohort", ["data:write-query", "data:sql-queries"], "retention_sql"],
   ["what does HTTP 404 mean", [], "http_404"],
+  ["can you explain big O notation like im 12", ["claude-mem:what-the"], "big_o"],
 ];
 const FULL = 1000000;
 
@@ -28,7 +32,8 @@ export default function Plugins() {
   const handoff = () => { setHanded(true); setFull(4); };
 
   return <figure className="plugins">
-    <div className="pills" role="group" aria-label="First message">{ASKS.map(([, , name], i) => <button key={name} aria-pressed={i === ask} onClick={() => choose(i)}>{["Broken login", "Site down", "Check my work", "Quick question"][i]}</button>)}</div>
+    <p className="demo-try">Pick a first message and see what the plugin suggests. Then make the chat longer and watch the meter.</p>
+    <div className="pills" role="group" aria-label="First message">{ASKS.map(([, , name], i) => <button key={name} aria-pressed={i === ask} onClick={() => choose(i)}>{["Broken login", "Site down", "Check my work", "Old version", "Make slides", "Write SQL", "Quick question", "A real miss"][i]}</button>)}</div>
     <div className="desk">
       <div className="desk-bar" aria-hidden="true"><i /><i /><i /></div>
       <div className="desk-chat">
@@ -40,6 +45,7 @@ export default function Plugins() {
               {picks.map((name) => <label key={ask + name}><input type="checkbox" checked={picked.includes(name)} onChange={() => tick(name)} /><span>{name}</span></label>)}
               <button onClick={() => setSent(true)}>{picked.length ? `Continue with ${picked.length}` : "Skip"}</button>
             </fieldset>}
+        {topic === "big_o" && <p>This one is wrong. A plain question should get no list, and it got one on 4 of the 26 plain questions in the test.</p>}
         {handed && <p className="desk-file">Wrote handoff_{topic}_{new Date().toLocaleDateString("en-CA")}.md. This is the fresh chat, starting from that note.</p>}
       </div>
       <div className="desk-note" role="status">{note && <p key={note}>{note}</p>}</div>

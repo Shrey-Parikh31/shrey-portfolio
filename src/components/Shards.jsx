@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { universes } from "../data/content";
+import { calm, onCalm } from "./motion";
 
 import { drawCover, paintArt, PRINT } from "./bookCovers";
 
@@ -15,9 +16,9 @@ function coverTexture(u) {
   return t;
 }
 
-// One row over the index on wide screens; two, three and two on narrow ones.
-const ROW = universes.map((_, i) => i - (universes.length - 1) / 2).map((i) => [i * 1.76, 0, 0, i * -.035]);
-const STACK = [[-.9, 2.3, 0, .04], [.9, 2.3, 0, -.04], [-1.75, 0, 0, .06], [0, 0, 0, 0], [1.75, 0, 0, -.06], [-.9, -2.3, 0, .04], [.9, -2.3, 0, -.04]];
+// One row over the index on wide screens; two, three and three on narrow ones.
+const PITCH = 1.76, ROW = universes.map((_, i) => i - (universes.length - 1) / 2).map((i) => [i * PITCH, 0, 0, i * -.035]);
+const STACK = [[-.9, 2.3, 0, .04], [.9, 2.3, 0, -.04], [-1.75, 0, 0, .06], [0, 0, 0, 0], [1.75, 0, 0, -.06], [-1.75, -2.3, 0, .06], [0, -2.3, 0, 0], [1.75, -2.3, 0, -.06]];
 
 function Shard({ u, slot, i, hovered, onHover, onPick, still, readers, opening }) {
   const ref = useRef();
@@ -138,7 +139,7 @@ function Shard({ u, slot, i, hovered, onHover, onPick, still, readers, opening }
 function Fit({ row }) {
   const { camera, size } = useThree();
   useEffect(() => {
-    const [w, h] = row ? [12.4, 2.75] : [5.5, 7.2], aspect = size.width / size.height;
+    const [w, h] = row ? [universes.length * PITCH + .08, 2.75] : [5.5, 7.2], aspect = size.width / size.height;
     camera.position.z = Math.max(h, w / aspect) / 2 / Math.tan(camera.fov * Math.PI / 360) + .3;
     camera.updateProjectionMatrix();
   }, [camera, size, row]);
@@ -159,11 +160,8 @@ export default function Shards({ hovered, onHover, onPick, readers, openedId }) 
   // A lost-and-restored GL context drops uploaded textures; remount so the covers redraw.
   const [epoch, setEpoch] = useState(0);
   useEffect(() => {
-    const q = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setStill(q.matches);
-    const f = (e) => setStill(e.matches);
-    q.addEventListener("change", f);
-    return () => q.removeEventListener("change", f);
+    setStill(calm());
+    return onCalm(() => setStill(calm()));
   }, []);
 
   return (

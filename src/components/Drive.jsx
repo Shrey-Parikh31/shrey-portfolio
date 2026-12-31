@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { calm } from "./motion";
 import { CONFIG, makeDetector, score } from "../data/detector.mjs";
+import { DRIVES } from "../data/drives.mjs";
 import { linear, toG } from "../data/motion.mjs";
 
 const canSense = matchMedia("(hover: none)").matches && "DeviceMotionEvent" in window;
@@ -58,10 +60,19 @@ export default function Drive() {
   const [trip,setTrip]=useState(null);
   const [events, setEvents] = useState([]);
   const [seen, setSeen] = useState(null); // the latest crossing the wait kept from counting
+  const [set, setSet] = useState({ threshold: CONFIG.threshold, debounceMs: CONFIG.debounceMs });
+  const cfg = useRef(CONFIG), plan = useRef([]);
+  const [drive, setDrive] = useState(null), [driving, setDriving] = useState(false);
+  const change = (part) => {
+    const next = { ...set, ...part };
+    setSet(next);
+    cfg.current = { ...CONFIG, ...next };
+    if (drive === null) { reset.current([]); setTrip(null); } else play(drive);
+  };
+  const play = (i) => { reset.current([]); setTrip(null); setDrive(i); setDriving(true); plan.current = [...DRIVES[i].g]; };
   useEffect(() => {
     const el = canvas.current, ctx = el.getContext("2d");
-    let detect = makeDetector(), pull = linear();
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let detect = makeDetector(cfg.current), pull = linear();
     detect({ x: 0, y: 0, z: 1 }, 0); // one reading at rest, so it knows which way is down
     const trace = Array(KEEP).fill(0), marks = [];
     let sensing = false, tick = 0, visible = false, timer = 0, shown = 0;
@@ -74,7 +85,7 @@ export default function Drive() {
       const style = getComputedStyle(el), ink = style.color, accent = style.getPropertyValue("--accent");
       const mid = h / 2, unit = h * .42, step = w / (KEEP - 1);
       ctx.strokeStyle = ink;
-      for (const g of [CONFIG.threshold, -CONFIG.threshold]) { ctx.globalAlpha = .4; ctx.setLineDash([2, 5]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, mid - g * unit); ctx.lineTo(w, mid - g * unit); ctx.stroke(); }
+      for (const g of [cfg.current.threshold, -cfg.current.threshold]) { ctx.globalAlpha = .4; ctx.setLineDash([2, 5]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, mid - g * unit); ctx.lineTo(w, mid - g * unit); ctx.stroke(); }
       ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.lineJoin = "round";
       ctx.beginPath();
       trace.forEach((g, i) => { const x = i * step, y = mid - Math.max(-1.1, Math.min(1.1, g)) * unit; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
@@ -89,8 +100,9 @@ export default function Drive() {
       trace.fill(0); marks.length=0; tick=0;
       shown=17;
       hand.current={y:0,at:0,speed:0,last:0,push:0};
-      detect=makeDetector(); pull=linear();
+      detect=makeDetector(cfg.current); pull=linear();
       if(!sensing)detect({x:0,y:0,z:1},0);
+      plan.current = []; setDrive(null); setDriving(false);
       setEvents([]); setSeen(null); draw();
     };
     // Switching between the hand and the sensor starts a clean trip, since each has its own idea of down.
@@ -98,8 +110,8 @@ export default function Drive() {
     function push(g, hit) {
       tick++;
       trace.push(g); trace.shift();
-      // Over the limit but inside the app's 1.5 second wait: the same move, so it gets a hollow dot and no event.
-      const same = !hit && Math.abs(g) >= CONFIG.threshold && !(marks.at(-1)?.tick >= tick - 2);
+      // Over the limit but inside the wait: the same move, so it gets a hollow dot and no event.
+      const same = !hit && Math.abs(g) >= cfg.current.threshold && !(marks.at(-1)?.tick >= tick - 2);
       if (hit || same) marks.push({ tick, g, same });
       while (marks[0]?.tick <= tick - KEEP) marks.shift();
       if (hit) { setEvents((list) => [...list, { ...hit, id: tick }]); setSeen(null); }
@@ -112,11 +124,13 @@ export default function Drive() {
       if (sensing) return push(pull(reading.current), detect(reading.current, performance.now()));
       const h = hand.current;
       // With motion reduced the trace holds still until the visitor gives it something to show.
-      if (calm && Math.abs(h.speed) + Math.abs(h.last) + Math.abs(h.push) < .02) return;
+      const planned = plan.current.length ? plan.current.shift() : null;
+      if (planned !== null && !plan.current.length) setDriving(false);
+      if (calm() && planned === null && Math.abs(h.speed) + Math.abs(h.last) + Math.abs(h.push) < .02) return;
       // Light road noise, and one hard brake to start with, so the trace reads as a drive before it is touched.
-      if (++shown === 16 && !calm) h.push = -.62;
+      if (++shown === 16 && !calm() && planned === null) h.push = -.62;
       // Gain tuned so an ordinary up or down stroke crosses the limit; capped so a flick doesn't read as a crash.
-      const g = Math.max(-1.2, Math.min(1.2, (Math.random() - .5) * .07 + (h.speed - h.last) / (1 / HZ) / 26 + h.push));
+      const g = Math.max(-1.2, Math.min(1.2, (planned ?? 0) + (Math.random() - .5) * (planned === null ? .07 : .03) + (h.speed - h.last) / (1 / HZ) / 26 + h.push));
       h.last = h.speed; h.speed *= .55; h.push *= .35;
       // Flat phone: gravity on z, the road on y, exactly how the app reads it.
       // Real time, not ticks: with motion reduced the trace pauses, and the gap between events must still pass.
@@ -134,17 +148,25 @@ export default function Drive() {
     h.y = e.clientY; h.at = now;
   };
   const latest = events.at(-1);
+  const moves = `${events.length} harsh ${events.length === 1 ? "move" : "moves"}`;
   return <figure className="drive">
-    <canvas ref={canvas} data-print="" onPointerMove={move} role="img" aria-label="Live acceleration trace. Dashed lines mark the 0.30 g limit." />
+    <p className="demo-try">{canSense ? "Pick a drive, or press Brake." : "Pick a drive, or flick your mouse on the chart: up speeds up, down brakes."} Every harsh move costs 10 points.</p>
+    <div className="pills" role="group" aria-label="Ready-made drives">{DRIVES.map(({ name }, i) => <button key={name} aria-pressed={i === drive} disabled={sense === "on"} onClick={() => play(i)}>{name}</button>)}</div>
+    <canvas ref={canvas} data-print="" onPointerMove={move} role="img" aria-label={`Live acceleration trace. Dashed lines mark the ${set.threshold.toFixed(2)} g limit.`} />
     <div className="drive-read">
-      <p aria-hidden={latest ? "true" : undefined}>{seen ? <><b>{seen.type === "harsh_brake" ? "Harsh brake" : "Hard acceleration"}</b> {seen.g.toFixed(2)} g, same move, not counted</> : latest ? <><b>{latest.type === "harsh_brake" ? "Harsh brake" : "Hard acceleration"}</b> {Math.abs(latest.g).toFixed(2)} g</> : sense === "on" ? "Push your phone forward, then stop it hard." : canSense ? "Press Brake, or use your phone’s own sensor." : "Flick up to accelerate, down to brake."}</p>
+      <p aria-hidden={latest ? "true" : undefined}>{seen ? <><b>{seen.type === "harsh_brake" ? "Harsh brake" : "Hard acceleration"}</b> {seen.g.toFixed(2)} g, same move, not counted</> : latest ? <><b>{latest.type === "harsh_brake" ? "Harsh brake" : "Hard acceleration"}</b> {Math.abs(latest.g).toFixed(2)} g</> : sense === "on" ? "Push your phone forward, then stop it hard." : "No harsh moves yet."}</p>
       <p className="sr-only" aria-live="polite">{latest && `${latest.type === "harsh_brake" ? "Harsh brake" : "Hard acceleration"} ${Math.abs(latest.g).toFixed(2)} g`}</p>
       <p className="drive-score"><b>{score(events, 1)}</b> score</p>
       <div>{canSense && sense !== "none" && <button aria-pressed={sense === "on"} onClick={useSensor}>{sense === "on" ? "Stop the sensor" : "Use this phone’s sensor"}</button>}
         {sense !== "on" && <><button onClick={() => { hand.current.push = -.7; }}>Brake</button><button onClick={() => { hand.current.push = .7; }}>Accelerate</button></>}
         {events.length > 0 && <button onClick={() => reset.current(events)}>New trip</button>}</div>
     </div>
-    <figcaption>{sense === "on" ? "Real readings from your phone’s sensor. They stay on this page." : sense === "none" ? "This phone shared no readings, so the buttons stand in for a car." : canSense ? "The buttons stand in for a car." : "Your hand stands in for the phone."} The detection is the app’s own code, reading ten times a second. It counts one event per move, so a push within 1.5 seconds of the last one gets a hollow dot instead.</figcaption>
+    <div className="drive-set">
+      <label><span>Harsh means over <b>{set.threshold.toFixed(2)} g</b>{set.threshold === CONFIG.threshold && ", the app’s setting"}</span><input type="range" min="0.1" max="0.6" step="0.05" value={set.threshold} onChange={(e) => change({ threshold: Number(e.target.value) })} /></label>
+      <label><span>Then wait <b>{(set.debounceMs / 1000).toFixed(1)} s</b>{set.debounceMs === CONFIG.debounceMs && ", the app’s setting"}</span><input type="range" min="0" max="3000" step="500" value={set.debounceMs} onChange={(e) => change({ debounceMs: Number(e.target.value) })} /></label>
+    </div>
+    <p className="drive-said" role="status">{drive !== null && !driving && `${DRIVES[drive].name}: ${moves} over ${set.threshold.toFixed(2)} g, so the score is ${score(events, 1)}. Now move a setting and it drives again.`}</p>
+    <figcaption>{sense === "on" ? "Real readings from your phone’s sensor. They stay on this page." : sense === "none" ? "This phone shared no readings, so the buttons stand in for a car." : canSense ? "The buttons stand in for a car." : "Your hand stands in for the phone."} The detection is the app’s own code, reading ten times a second. A push that comes during the wait is the same move, so it gets a hollow dot and costs nothing. The three drives are made up.</figcaption>
     {trip && <Trip key={trip.key} trip={trip}/>}
   </figure>;
 }

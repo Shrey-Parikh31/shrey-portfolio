@@ -1,4 +1,4 @@
-.cmdk-overlay { position: fixed; inset: 0; z-index: 250; display: flex; justify-content: center; align-items: flex-start; padding: 13vh 16px 16px; background: color-mix(in srgb, var(--ground) 55%, #0009); backdrop-filter: blur(7px); animation: cmdk-veil .18s ease-out; }
+.cmdk-overlay { position: fixed; inset: 0; z-index: 250; display: flex; justify-content: center; align-items: flex-start; padding: 13vh 16px 16px; background: color-mix(in srgb, var(--ground) 45%, #0008); backdrop-filter: blur(4px); animation: cmdk-veil .18s ease-out; }
 .cmdk-box { width: min(660px, 100%); border: 1px solid var(--line); border-radius: 18px; background: var(--ground); color: var(--ink); box-shadow: 0 40px 90px -20px #000a; overflow: hidden; transform-origin: 50% 0; animation: cmdk-drop .34s cubic-bezier(.2, 1.25, .4, 1); }
 .cmdk-field { display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 24px; border-bottom: 1px solid var(--line); }
 .cmdk-field input { flex: 1; min-width: 0; min-height: 56px; border: 0; background: none; color: inherit; font: 460 1.25rem var(--sans); letter-spacing: -.01em; }
@@ -6,7 +6,7 @@
 .cmdk-field input::placeholder { color: var(--soft); opacity: 1; }
 .cmdk-field button { min-height: 30px; padding: 0 10px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--ink) 13%, transparent); font-size: .82rem; }
 .cmdk-box ul { max-height: min(54vh, 480px); padding: 4px 10px 12px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.cmdk-box li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+.cmdk-box li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 10px 14px; border-radius: 8px; cursor: pointer; }
 .cmdk-box li[data-first] { position: relative; margin-top: 42px; }
 .cmdk-box li[data-first]::before { content: attr(data-first); position: absolute; left: 14px; bottom: calc(100% + 5px); color: var(--soft); font-size: .86rem; }
 .cmdk-box li span:last-child { color: var(--soft); font-size: .88rem; text-align: right; }

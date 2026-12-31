@@ -86,7 +86,7 @@ export default function TrackerCursor() {
       const says = room || hit.closest("[data-flat], .shelf-index a:not(.shelf-code)") ? "Open" : hit.closest("[data-cursor]")?.dataset.cursor ?? "";
       el.dataset.mode = room ? "big" : p.target ? "hold" : hit.closest("p, h1 span, h2, h3, dd, dt, td, figcaption, .file-text") ? "text" : "plain";
       el.dataset.mark = hit.closest(".tracker-screen") ? "lock"
-        : hit.closest(".drive canvas,.clot svg,.spheres svg") ? "chart"
+        : hit.closest(".drive canvas,.clot svg,.spheres svg,.seats svg") ? "chart"
         : hit.closest("code,.decoder-bits,.shelf-code,a[href*='github.com']") ? "code"
         : hit.closest("a[target='_blank']") ? "out" : "";
       if (says && tag.textContent !== says) tag.textContent = says;

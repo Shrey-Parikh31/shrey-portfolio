@@ -10,7 +10,7 @@ export default function Decoder() {
   const [msb, lsb] = bytes;
   const right = decode(msb, lsb), wrong = decodeWhole(msb, lsb);
   const flip = (i, bit) => setBytes((b) => b.map((v, k) => (k === i ? v ^ (1 << bit) : v)));
-  return <figure className="decoder">
+  return <div className="decoder">
     <div className="decoder-bits" data-print="">
       {bytes.map((byte, i) => <div key={i} role="group" aria-label={i ? "Second byte" : "First byte"}>
         <p>{i ? "Second byte" : "First byte"} <b>{hex(byte)}</b></p>
@@ -36,6 +36,6 @@ export default function Decoder() {
         </tr>;
       })}</tbody>
     </table>
-    <figcaption>Flip a bit or pick a test. The sums are the repository’s C function, rewritten in JavaScript so they run here.</figcaption>
-  </figure>;
+    <figcaption>The sums are the repository’s C function, rewritten in JavaScript so they run here.</figcaption>
+  </div>;
 }

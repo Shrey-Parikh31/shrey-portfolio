@@ -1,4 +1,5 @@
 import { settleScroll } from "./smoothScroll";
+import { calm } from "./motion";
 
 export default function enterProject(id) {
   const section = document.getElementById(id);
@@ -21,7 +22,7 @@ export function followSection(event) {
   const id = event.currentTarget.hash.slice(1);
   if (!document.getElementById(id)) return;
   event.preventDefault();
-  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (!document.startViewTransition || calm()) {
     enterProject(id);
     return;
   }

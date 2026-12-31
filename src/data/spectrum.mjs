@@ -13,8 +13,9 @@ export const COMSOL = [
 export const FROM = 700, PEAK = Math.max(...COMSOL);
 
 // The analytical curve in validation/Final_Validation_Poster.m: a Lorentzian on the 800 nm design target, given COMSOL's height so the shapes can be compared.
-const TARGET = 800, GAMMA = 45.2;
-export const model = (nm) => PEAK * GAMMA ** 2 / ((nm - TARGET) ** 2 + GAMMA ** 2);
+export const GAMMA = 45.2;
+const TARGET = 800;
+export const model = (nm, gamma = GAMMA) => PEAK * gamma ** 2 / ((nm - TARGET) ** 2 + gamma ** 2);
 
 /** Where a curve falls to half its height on either side. Quality factor is the peak's wavelength over this width. */
 export function half(at, top) {

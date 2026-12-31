@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState } from "react";
+import { calm, onCalm } from "./motion";
 import { universes } from "../data/content";
 import InkSurface from "./InkSurface";
 
@@ -17,17 +18,19 @@ function CoverCanvas({ universe }) {
 /** Nothing hovers on a touch screen, so each time the shelf comes into view its books wake one after another. A finger ends it. */
 function useTurns(room, ready, setHovered) {
   useEffect(() => {
-    if (!ready || !matchMedia("(hover: none) and (prefers-reduced-motion: no-preference)").matches) return;
+    if (!ready || !matchMedia("(hover: none)").matches) return;
     let timer = 0, on = null;
     const stop = () => { const was = on; clearTimeout(timer); on = null; if (was) setHovered((now) => (now === was ? null : now)); };
     const next = (i) => {
+      if (calm()) return stop();
       on = universes[i]?.id ?? null; setHovered(on);
       if (on) timer = setTimeout(next, 1150, i + 1);
     };
-    const seen = new IntersectionObserver(([entry]) => { stop(); if (entry.isIntersecting) timer = setTimeout(next, 450, 0); }, { threshold: .7 });
+    const seen = new IntersectionObserver(([entry]) => { stop(); if (entry.isIntersecting && !calm()) timer = setTimeout(next, 450, 0); }, { threshold: .7 });
     const el = room.current;
     seen.observe(el); el.addEventListener("pointerdown", stop, true);
-    return () => { stop(); seen.disconnect(); el.removeEventListener("pointerdown", stop, true); };
+    const off = onCalm(() => { if (calm()) stop(); });
+    return () => { off(); stop(); seen.disconnect(); el.removeEventListener("pointerdown", stop, true); };
   }, [room, ready, setHovered]);
 }
 

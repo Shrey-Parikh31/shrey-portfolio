@@ -5,6 +5,7 @@ import { keywords, matches } from "../data/search";
 import { directory } from "../data/directory";
 import { holdScroll } from "./smoothScroll";
 import "./CommandPalette.css";
+import { isPaused, setPaused } from "./motion";
 
 const out = (href) => () => window.open(href, "_blank", "noopener");
 const COMMANDS = [
@@ -14,6 +15,7 @@ const COMMANDS = [
     try { await navigator.clipboard.writeText(profile.email); }
     catch { enterProject("contact"); }
   } },
+  { group: "Settings", label: "Pause or play motion", hint: "", more: "stop animation still reduce", run: () => setPaused(!isPaused()) },
   { group: "Links", label: "Resume", hint: "PDF", more: "cv curriculum vitae", run: out(profile.resume) },
   { group: "Links", label: "LinkedIn", hint: "Opens a new tab", run: out(profile.linkedin) },
   { group: "Links", label: "GitHub", hint: "Opens a new tab", run: out(profile.github) },

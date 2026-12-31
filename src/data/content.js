@@ -1,13 +1,21 @@
 export const profile = {
   "name": "Shrey Parikh",
   "pitch": "I built a study assistant for a high school and a plugin I wanted for myself. At Penn State, I also record the parts of a lecture you’d miss if you couldn’t see the slides.",
-  "status": "Shrey Parikh, CS senior at Penn State Harrisburg. Open to new-grad software roles, May 2027.",
+  "claim": "AI, evaluation and platform engineering.",
+  "status": "Shrey Parikh, CS senior at Penn State Harrisburg. Open to new-grad AI, evaluation, platform and forward deployed engineering roles, May 2027.",
   "location": "Middletown, PA",
   "email": "srp6025@psu.edu",
   "linkedin": "https://www.linkedin.com/in/shrey-parikh31/",
   "github": "https://github.com/Shrey-Parikh31",
   "resume": "/shrey-parikh-resume.pdf"
 };
+
+// The first screen lists three projects, each with one number that the project's own book backs up.
+export const coverLines = [
+  { "id": "redacted-city", "project": "RBAC RAG Assistant", "what": "AI search and evaluation", "value": "28/30", "label": "held-back searches that got the right result" },
+  { "id": "stagerush", "project": "StageRush", "what": "Backend, under a crowd", "value": "0", "label": "of 180 seats sold twice, to 500 pretend fans" },
+  { "id": "rush-hour", "project": "Rush-hour Lab", "what": "Model serving and operations", "value": "90%", "label": "of normal users’ requests answered, up from 68%" }
+];
 
 export const work = [
   {
@@ -20,7 +28,7 @@ export const work = [
     "stats": [
       {
         "value": "28/30",
-        "label": "new questions where it found the right source"
+        "label": "test questions held back until the end where search gave the right result"
       },
       {
         "value": "0/51",
@@ -83,12 +91,12 @@ export const work = [
         "label": "sensor stream classified on the device"
       },
       {
-        "value": "13.6 MB",
-        "label": "container image, running as non-root"
+        "value": "2",
+        "label": "incidents written up in the repo, from a failed deploy to a memory-limit drill"
       },
       {
         "value": "5",
-        "label": "alert rules, each with a drill behind it"
+        "label": "Prometheus alert rules, each saying what breaks and what to check first"
       }
     ],
     "links": [
@@ -155,6 +163,21 @@ export const work = [
     ],
     "links": [
       { "label": "Source", "href": "https://github.com/Shrey-Parikh31/stagerush" }
+    ]
+  },
+  {
+    "name": "Rush-hour Lab",
+    "what": "An AI model I run on my own Mac, overload on purpose, and share fairly between its users.",
+    "story": {
+      "text": "vLLM serves the model, and I give it 16 seats, one for each request it works on at once. It doesn’t know who is asking, so one greedy user can take most of them. My gateway sits in front, knows each user by their key, and decides who gets the next one."
+    },
+    "stats": [
+      { "value": "90%", "label": "of normal users’ requests answered with my second rule, up from 68% with my first, on the same traffic" },
+      { "value": "0.40 s", "label": "or less until the first word, for 95% of normal users’ answered requests, down from 0.49 s" },
+      { "value": "4.6%", "label": "fewer requests answered in total, which is what the sharing cost" }
+    ],
+    "links": [
+      { "label": "Source", "href": "https://github.com/Shrey-Parikh31/rush-hour-lab" }
     ]
   }
 ];
@@ -393,6 +416,7 @@ export const caseStudy = {
 export const universes = [
   { "id": "redacted-city", "name": "Document search", "project": "RBAC RAG Assistant", "code": "https://github.com/Shrey-Parikh31/rbac-rag-assistant" },
   { "id": "stagerush", "name": "Ticket sales", "project": "StageRush", "code": "https://github.com/Shrey-Parikh31/stagerush" },
+  { "id": "rush-hour", "name": "AI serving", "project": "Rush-hour Lab", "code": "https://github.com/Shrey-Parikh31/rush-hour-lab" },
   { "id": "margin-notes", "name": "Education", "project": "AI Classroom Assistant", "code": "https://github.com/Shrey-Parikh31/highschool-rag-chatbot" },
   { "id": "last-bit", "name": "Firmware review", "project": "Optic Review Lab", "code": "https://github.com/Shrey-Parikh31/optic-review-lab" },
   { "id": "top-speed", "name": "Mobile telemetry", "project": "DriveScore", "code": "https://github.com/Shrey-Parikh31/drivescore" },

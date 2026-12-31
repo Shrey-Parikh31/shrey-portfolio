@@ -33,6 +33,7 @@ export default function Clot() {
   }, [chart]);
   const at = (t) => t / MINUTES * W, start = at(read.r);
   return <figure className="clot">
+    <p className="demo-try">Pick a clot or drag a slider. It then reads the numbers back from the picture alone.</p>
     <div className="pills scan-steps" role="group" aria-label="Reading the chart">
       {["Source image","Recovered outline","Measurements"].map((name,i)=>
         <button key={i} aria-pressed={step===i} onClick={()=>setStep(i)}>{name}</button>)}
@@ -49,6 +50,7 @@ export default function Clot() {
     {step===2 ? <dl className="clot-read" aria-live="polite">{[
       ["R", read.r, "min", "until a clot starts"], ["K", read.k, "min", "to get going"], ["MA", read.ma, "mm", "at its strongest"], ["LY30", read.ly30, "%", "lost 30 minutes later"],
     ].map(([name, value, unit, means]) => <div key={name}><dt>{name}</dt><dd><b>{value.toFixed(1)}</b> {unit}<span>{means}</span></dd></div>)}</dl> : <p className="clot-explain">{step===0 ? "All it has is a picture, 900 pixels across. It has no readings to look up." : "It walks across one column at a time and keeps the first and last dark pixel. The gap between them is the width of the clot at that moment."}</p>}
+    {step===2 && <p className="clot-said">You set the strength to <b>{chart.strength} mm</b>. It read <b>{read.ma.toFixed(1)} mm</b> off the picture.</p>}
     <div className="pills" role="group" aria-label="Example charts">{CHARTS.map(([name, set]) => <button key={name} aria-pressed={set === chart} onClick={() => setChart(set)}>{name}</button>)}</div>
     <div className="clot-knobs">{KNOBS.map(([key, label, min, max, unit]) => <label key={key}><span>{label} <b>{chart[key]} {unit}</b></span>
       <input type="range" min={min} max={max} value={chart[key]} onChange={(e) => setChart({ ...chart, [key]: Number(e.target.value) })} /></label>)}</div>

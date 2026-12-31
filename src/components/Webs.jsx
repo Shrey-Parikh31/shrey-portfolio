@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { calm } from "./motion";
 import { createPortal } from "react-dom";
 import "./Webs.css";
 
@@ -76,7 +77,7 @@ export default function Webs({ settled }) {
       const section = e.target.closest("[data-ground]"), { clientX: x, clientY: y } = e;
       if (!section || e.target.closest(BUSY) || !getSelection().isCollapsed || onWords(e.target, x, y)) return;
       setThrown((n) => n + 1);
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return land(section, x, y);
+      if (calm()) return land(section, x, y);
       const from = x + (innerWidth / 2 - x) * .45, line = drawing("web-line", `M${from} ${innerHeight + 10}Q${(from + x) / 2} ${(innerHeight + y) / 2 + 26} ${x} ${y}`);
       document.body.append(line);
       line.firstChild.setAttribute("pathLength", "1");

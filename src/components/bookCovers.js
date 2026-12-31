@@ -1,13 +1,15 @@
 import { width } from "../data/clot.mjs";
+import { RULES } from "../data/seats.mjs";
 
 // Ground, ink, accent. Grounds match what the book opens onto (index.css; RBAC matches its paper file), so it opens into its own colour.
 export const tones = {
   "redacted-city": ["#eceae4", "#191a1c", "#b3261a"],
   stagerush: ["#3a0d14", "#fbefe6", "#ffb454"],
+  "rush-hour": ["#25290f", "#f4f3e4", "#d9e06c"],
   "margin-notes": ["#e8edf2", "#14233f", "#1d4ed8"],
   "top-speed": ["#d5ddd6", "#101512", "#a82a16"],
   "last-bit": ["#0f2e2b", "#eaf5f1", "#7fe0c3"],
-  plugins: ["#1e1433", "#f1edf8", "#c5a6ff"],
+  plugins: ["#2f1f17", "#f8efe8", "#f2a97e"],
   "clot-curve": ["#f1e2df", "#2a1114", "#a3202c"],
 };
 
@@ -106,6 +108,15 @@ export function pieces(id, { p = 0, x: px = null, y: py = null, v = 0, t = 0 } =
         return { x, y, w: 18, h: 14, c: i === held ? accent : ink, a: 1, line: sold || i === held ? 0 : 2 };
       }),
     ];
+  }
+  if (id === "rush-hour") {
+    // The recorded run. The pointer sweeps it from the first rule to the polite one, and the refusals above the line clear.
+    const front = px ?? mix(-40, 520, s), reach = px === null ? 1 : s;
+    return RULES[0].runs[0].greg.flatMap((_, i) => {
+      const x = 31 + i * 7, go = reach * ease(clamp((front - x) / 60 + .5)), of = (who) => mix(RULES[0].runs[0][who][i], RULES[1].runs[0][who][i], go);
+      const others = of("others") * 11, greg = of("greg") * 11, no = of("refused") * 8;
+      return [{ x, y: 228 - others, w: 5, h: others, c: ink, a: 1 }, { x, y: 228 - others - greg, w: 5, h: greg, c: ink, a: .42 }, { x, y: 44 - no, w: 5, h: no, c: accent, a: 1 }];
+    });
   }
   throw new Error(`No cover drawing for ${id}`);
 }

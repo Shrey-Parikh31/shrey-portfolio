@@ -13,7 +13,7 @@
 .page-facts dd p + p { margin-top: 10px; }
 .page-facts b { color: var(--ink); font-weight: 560; }
 .page-body .page-facts + .page-next { margin-top: clamp(48px, 7vh, 80px); }
-.page-resume { display: block; width: 100%; max-width: 860px; height: auto; margin-top: clamp(40px, 6vh, 72px); border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
+.page-resume { display: block; background: #fff; /* blank paper until the picture arrives */ width: 100%; max-width: 860px; height: auto; margin-top: clamp(40px, 6vh, 72px); border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
 .page-repos .directory-group > h2 { position: sticky; top: 24px; align-self: start; font-size: 1.25rem; font-weight: 540; letter-spacing: 0; line-height: 1.3; }
 .page-repos .directory-group li h3 { font-size: 1.15rem; font-weight: 540; line-height: 1.3; letter-spacing: -.01em; }
 /* The work page's list and the LinkedIn history bring their own spacing; the lead above them already opens the page. */

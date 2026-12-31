@@ -11,6 +11,11 @@ const notes = {
     "Postgres locks the seat rows in order, and a hold simply runs out by the database’s clock, so no cleanup job is needed. A seat moves to paying before the bank is called, and a lost answer is asked for again with the same key.",
     "Anyone can sign in as any number until real text messages are added, so it can’t face the public yet. That comes first, then a public site on AWS.",
   ],
+  "rush-hour": [
+    "My first rule stopped people being locked out, but about a third of their requests were still refused. Every refusal went to someone who already had one seat and wanted another.",
+    "Anyone holding a fair share has to leave two seats empty before taking more. I chose that by replaying recorded traffic through a few rules, then tested the winner on new traffic.",
+    "It shares seats, not work, so a giant request counts the same as a tiny one. I’d count the work next, then repeat the test on a bigger server.",
+  ],
   "margin-notes": [
     "The same API key gave my laptop and the live site two separate document stores. A file uploaded to one didn’t exist in the other.",
     "Each site now loads its documents through its own upload endpoint. Access is enforced at the search: a student’s question only ever reads the shared files, so there’s nothing to hide in the answer.",

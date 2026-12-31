@@ -1,5 +1,5 @@
 [data-ground] { position: relative; }
-.cover[data-ground] { position: sticky; }
+@media (min-width: 900px) { .cover[data-ground] { position: sticky; } }
 .web { position: absolute; width: 1px; height: 1px; overflow: visible; pointer-events: none; fill: none; stroke: currentColor; stroke-width: 1.1; opacity: .82; transition: opacity 1.8s ease-in, translate 1.8s ease-in; }
 .web path { animation: web-land .42s cubic-bezier(.16, 1.5, .4, 1) both; }
 .web[data-gone] { opacity: 0; translate: 0 12px; }
@@ -7,10 +7,13 @@
 .web-line path { stroke-dasharray: 1 1; animation: web-shoot .6s linear both; }
 @keyframes web-land { from { transform: scale(.06) rotate(-24deg); } }
 @keyframes web-shoot { 0% { stroke-dashoffset: 1; } 22% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-.web-hint { position: absolute; left: 50%; bottom: 34px; z-index: 1; translate: -50% 0; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px 0 14px; border-radius: 999px; background: #0b163fd9; color: #f7f7f5; font-size: .92rem; white-space: nowrap; pointer-events: none; }
-.web-hint svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; }
-@media (max-width: 1080px) and (min-width: 761px) { .web-hint { bottom: 128px; } }
-@media (max-width: 760px) { .web-hint { bottom: 222px; } }
+.web-hint { position: absolute; left: 50%; bottom: 40px; z-index: 2; translate: -50% 0; display: flex; align-items: center; gap: 8px; color: color-mix(in srgb, currentColor 80%, transparent); font-size: .84rem; white-space: nowrap; pointer-events: none; }
+.web-hint svg { width: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+/* On wide screens the bottom of the cover is full, so the hint waits where the count will appear. */
+@media (min-width: 900px) { .web-hint { left: auto; right: var(--gutter); top: 14px; bottom: auto; translate: none; } }
+/* Narrower screens have no gap between the sentence and the buttons, so the hint sits under them. */
+@media (max-width: 899px) { .web-hint { left: var(--gutter); bottom: 12px; translate: none; } }
+@media (max-width: 899px) { .cover .cover-foot { padding-bottom: 48px; } }
 @media (prefers-reduced-motion: reduce) { .web { transition: none; } .web path { animation: none; } }
 .web-hint { animation: hint 7s .5s both; }
 @keyframes hint { 0%, 100% { opacity: 0; visibility: hidden; } 7%, 92% { opacity: 1; visibility: visible; } }
@@ -20,3 +23,7 @@
 @media (prefers-reduced-motion: reduce) { .web-hint, .web-join { animation: none; } }
 /* The cover's buttons sit in the bottom corner, so there it rises above them. */
 body:has(.portfolio-shell[data-on="cover"]) .web-count { bottom: 92px; }
+@media (max-width: 760px) { body:has(.portfolio-shell[data-on="cover"]) .web-count { bottom: 14px; } }
+@media (min-width: 761px) and (max-width: 899px) { body:has(.portfolio-shell[data-on="cover"]) .web-count { bottom: 108px; } }
+/* Wide screens: the bottom-right corner is his, so the count sits under the bar while the cover is in view. */
+@media (min-width: 900px) { body:has(.portfolio-shell[data-on="cover"]) .web-count { bottom: auto; top: calc(var(--nav) + 14px); right: var(--gutter); } }

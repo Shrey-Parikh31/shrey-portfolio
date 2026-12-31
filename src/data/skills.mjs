@@ -5,8 +5,8 @@ const repo = (name) => "https://github.com/Shrey-Parikh31/" + name;
 export const kinds = [
   ["Languages", ["Python", "JavaScript", "TypeScript", "Go", "Java", "C", "C++", "C#", "SQL", "MATLAB", "HTML/CSS"]],
   ["Apps and web", ["React", "Next.js", "Node.js", "FastAPI", "React Native", "Expo", "Angular", ".NET", "REST APIs", "Playwright", "Three.js", "Swing", "Odoo"]],
-  ["AI and data", ["Gemini API", "RAG", "MCP", "Claude Code", "PyTorch", "NumPy", "pandas"]],
-  ["Cloud and systems", ["Docker", "Kubernetes", "Terraform", "Google Cloud", "CI", "Git", "PostgreSQL", "Oracle", "Linux", "Postfix", "Wireshark"]],
+  ["AI and data", ["Gemini API", "RAG", "MCP", "vLLM", "Claude Code", "PyTorch", "NumPy", "pandas"]],
+  ["Cloud and systems", ["Docker", "Kubernetes", "Terraform", "Google Cloud", "Prometheus", "Grafana", "CI", "Git", "PostgreSQL", "Oracle", "Linux", "Postfix", "Wireshark"]],
   ["Hardware and lab", ["Arduino", "Bluetooth", "COMSOL", "Logisim", "Simulink"]],
   ["Design and media", ["Figma", "Premiere Pro"]],
 ];
@@ -15,6 +15,7 @@ export const sources = [
   ["Projects", [
     { name: "RBAC RAG Assistant", to: "/#redacted-city", uses: ["Python", "Gemini API", "MCP", "NumPy", "Docker", "Kubernetes", "Google Cloud", "RAG", "CI", "Git"] },
     { name: "StageRush", to: "/#stagerush", uses: ["Python", "FastAPI", "TypeScript", "React", "SQL", "PostgreSQL", "REST APIs", "Playwright", "Docker", "CI", "Git"] },
+    { name: "Rush-hour Lab", to: "/#rush-hour", uses: ["Python", "vLLM", "Prometheus", "Grafana", "Git"] },
     { name: "AI Classroom Assistant", to: "/#margin-notes", uses: ["TypeScript", "React", "Next.js", "Node.js", "HTML/CSS", "REST APIs", "PostgreSQL", "Gemini API", "RAG", "Git"] },
     { name: "Optic Review Lab", to: "/#last-bit", uses: ["C", "Python", "PostgreSQL", "REST APIs", "CI", "Git"] },
     { name: "DriveScore", to: "/#top-speed", uses: ["JavaScript", "React Native", "Expo", "Git"] },

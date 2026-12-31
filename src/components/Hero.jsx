@@ -1,10 +1,10 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { calm } from "./motion";
 import BookShelf from "./BookShelf";
 import BookOpening from "./BookOpening";
 import enterProject, { followSection } from "./enterProject";
 import { settleScroll } from "./smoothScroll";
-import { stage } from "./stage";
-import { profile, universes } from "../data/content";
+import { coverLines, profile, universes } from "../data/content";
 import Webs from "./Webs";
 import "./Hero.css";
 
@@ -16,32 +16,36 @@ const canRender = (() => {
     return Boolean(gl);
   } catch { return false; }
 })();
-if (!canRender) stage.expected = false;
 const still = <div className="figure-static" aria-hidden="true" />;
+// With motion, the cover waits for Miles to swing aside before the name closes up and the words come in.
+const SWINGS = canRender && !calm();
+const settle = () => { const cover = document.getElementById("hero"); if (cover && cover.dataset.stage !== "swing") cover.dataset.stage = "set"; };
 class Quiet extends Component {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch() { stage.expected = false; }
+  componentDidCatch() { settle(); }
   render() { return this.state.failed ? still : this.props.children; }
 }
 
-export default function Hero({ titleRef, settled }) {
-  const opening = useRef(null);
+export default function Hero() {
   const [hovered, setHovered] = useState(null);
   const [shot, setShot] = useState(null);
   const readers = useRef(new Map());
+  const name = useRef(null);
+  useEffect(() => {
+    // How far "Parikh" sits from its place, while it waits at the right edge for him to swing past.
+    const measure = () => {
+      const h1 = name.current, last = h1.lastElementChild;
+      h1.style.setProperty("--apart", innerWidth < 900 ? "0px" : `${h1.clientWidth - last.offsetLeft - last.offsetWidth}px`);
+    };
+    measure();
+    addEventListener("resize", measure);
+    // If the model never arrives, show the cover anyway.
+    const late = SWINGS && setTimeout(settle, 4500);
+    return () => { removeEventListener("resize", measure); clearTimeout(late); };
+  }, []);
   const place = useCallback((id) => readers.current.get(id)?.() ?? document.querySelector(`[data-flat="${id}"]`)?.getBoundingClientRect(), []);
 
-  // As the shelf slides over the cover, the name parts around him.
-  useEffect(() => {
-    const el = opening.current;
-    let frame = 0;
-    const update = () => { frame = 0; el.style.setProperty("--p", Math.min(1, Math.max(0, -el.getBoundingClientRect().top / innerHeight)).toFixed(4)); };
-    const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", queue, { passive: true });
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", queue); };
-  }, []);
   useEffect(() => {
     /** Back to the book a project came from: by its link, or by the browser's Back button. */
     function restore(event) {
@@ -58,7 +62,7 @@ export default function Hero({ titleRef, settled }) {
         window.dispatchEvent(new Event("portfolio:navigate"));
         document.getElementById("book-" + id)?.focus({ preventScroll: true });
       };
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setShot(null); reveal(); return; }
+      if (calm()) { setShot(null); reveal(); return; }
       setShot({ index, reverse: true, reveal, read: () => place(id) });
     }
     window.addEventListener("popstate", restore);
@@ -72,23 +76,39 @@ export default function Hero({ titleRef, settled }) {
     // Coming back here is our move to draw, so the browser must not jump first. The project's own entry keeps its place as usual.
     history.scrollRestoration = "manual";
     history.replaceState({ ...history.state, shelfBook: id }, "", "#book-" + id);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return enterProject(id);
+    if (calm()) return enterProject(id);
     const onShelf = place(id), visible = onShelf && onShelf.top > 40 && onShelf.bottom < innerHeight + 40;
     const rect = visible ? onShelf : fallback || onShelf;
     if (!rect) return enterProject(id);
     setShot({ index: universes.findIndex((u) => u.id === id), rect, lit: hovered === id });
   };
 
-  return <div className="opening" ref={opening}>
-    <section id="hero" className="cover" data-ground="cover">
-      <h1 ref={titleRef} tabIndex={-1}><span>Shrey</span> <span>Parikh</span></h1>
+  return <div className="opening">
+    <section id="hero" className="cover" data-ground="cover" data-stage={SWINGS ? "hold" : undefined}>
+      <h1 ref={name} tabIndex={-1}><span>Shrey</span> <span>Parikh</span></h1>
       {canRender ? <Quiet><Suspense fallback={null}><Figure /></Suspense></Quiet> : still}
-      <Webs settled={settled} />
+      <Webs settled />
       <div className="cover-foot">
-        <p>Software engineer.<br />Penn State Harrisburg, Computer Science.<br />Graduating May 2027.<br />Open to new-grad roles.</p>
+        <div className="cover-intro">
+          <p className="cover-claim">{profile.claim}</p>
+          <p className="cover-meta">Computer Science at Penn State Harrisburg, graduating May 2027. Open to new-grad roles, including forward deployed engineering.</p>
+        </div>
+        <ul className="cover-lines" aria-label="Three projects">{coverLines.map((line) => <li key={line.id}>
+          <a href={`#${line.id}`} onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            pick(line.id, event.currentTarget.getBoundingClientRect());
+          }}>
+            <span className="cover-line-name"><strong>{line.project}</strong>{line.what}</span>
+            <span className="cover-line-proof"><b>{line.value}</b>{line.label}</span>
+          </a>
+        </li>)}</ul>
         <div className="cover-actions">
-          <a className="btn btn-primary" href="#issues" onClick={followSection}>Selected work</a>
-          <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
+          <a className="btn btn-primary" href="#issues" onClick={followSection}>See all work</a>
+          <a className="btn" href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a>
+          <a className="plain" href={`mailto:${profile.email}`}>Email</a>
+          <a className="plain" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a className="plain" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
     </section>
@@ -98,7 +118,7 @@ export default function Hero({ titleRef, settled }) {
         <h2 id="shelf-title">Selected work</h2>
         <a href="#all-projects" onClick={followSection}>All projects</a>
       </header>
-      <BookShelf allow3D={settled} hovered={hovered} setHovered={setHovered} onPick={pick} readers={readers} openedId={shot && universes[shot.index].id} />
+      <BookShelf allow3D hovered={hovered} setHovered={setHovered} onPick={pick} readers={readers} openedId={shot && universes[shot.index].id} />
       <ul className="wrap shelf-index">{universes.map((u) => <li key={u.id} data-lit={hovered === u.id || undefined}>
         <a id={`book-${u.id}`} href={`#${u.id}`}
           onPointerEnter={() => setHovered(u.id)} onPointerLeave={() => setHovered(null)} onFocus={() => setHovered(u.id)} onBlur={() => setHovered(null)}

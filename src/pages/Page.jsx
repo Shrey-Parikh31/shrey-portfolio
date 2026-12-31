@@ -26,7 +26,7 @@ const PAGES = {
     <Lead title="About me"><p className="page-intro">{profile.pitch}</p></Lead>
     <div className="wrap">
     <dl className="page-facts">
-      <div><dt>Looking for</dt><dd>New-grad software roles, starting May 2027.</dd></div>
+      <div><dt>Looking for</dt><dd>New-grad roles in AI, evaluation, platform and forward deployed engineering, starting May 2027.</dd></div>
       <div><dt>Education</dt><dd><p>B.S. in Computer Science, Mathematics minor. Penn State Harrisburg, May 2027.</p><p>Before that, B.Tech coursework in Computer Science and Engineering at Nirma University in Ahmedabad, July 2023 to June 2025, then a transfer to Penn State.</p></dd></div>
       <div><dt>Right now</dt><dd>{now.map((job) => <p key={job.role}><b>{job.role}</b>, {job.org}. {job.line}</p>)}</dd></div>
       <div><dt>Research</dt><dd><p>{research.role}, advised by {research.advisor}. {research.abstract}</p><p>{research.honors.join(". ")}.</p></dd></div>
